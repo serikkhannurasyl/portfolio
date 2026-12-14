@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FC Barcelona — Més que un Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070a14;
+      --bg-card: rgba(16, 22, 42, 0.72);
+      --blau: #004d98;
+      --grana: #a50044;
+      --gold: #edbb00;
+      --text: #f4f6fb;
+      --muted: #9aa4bf;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; height: 4px; width: 0%;
+      background: linear-gradient(90deg, var(--blau), var(--grana), var(--gold));
+      z-index: 1000;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 900;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6%;
+      background: rgba(7, 10, 20, 0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-weight: 900; font-size: 1.25rem; letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #4f9cff, #ff4b8b, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem;
+      transition: color 0.25s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 6rem 6% 4rem;
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(0, 77, 152, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(165, 0, 68, 0.45), transparent 45%),
+        var(--bg-dark);
+    }
+    .hero-badge {
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 999px;
+      border: 1px solid rgba(237, 187, 0, 0.45);
+      background: rgba(237, 187, 0, 0.12);
+      color: var(--gold); font-weight: 700; font-size: 0.82rem;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+      font-weight: 900; line-height: 1.05; margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, #ffffff 30%, #6bb0ff 65%, #ff5a96 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px; color: var(--muted); font-size: 1.12rem; margin-bottom: 2.2rem;
+    }
+    .btn {
+      display: inline-block; padding: 0.9rem 2rem; border-radius: 999px;
+      font-weight: 700; text-decoration: none; color: #fff;
+      background: linear-gradient(90deg, var(--blau), var(--grana));
+      box-shadow: 0 10px 30px rgba(165, 0, 68, 0.35);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0, 77, 152, 0.45); }
+
+    /* Sections */
+    section { padding: 5.5rem 6%; max-width: 1240px; margin: 0 auto; }
+    .section-title { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 0.6rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2.5rem; max-width: 680px; }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem; margin-top: 2rem;
+    }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.6rem; text-align: center;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .stat-num { font-size: 2.3rem; font-weight: 900; color: var(--gold); }
+    .stat-label { color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem; }
+
+    /* History Timeline */
+    .timeline {
+      position: relative; padding-left: 2rem;
+      border-left: 2px solid rgba(237, 187, 0, 0.35);
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 2.2rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem 1.8rem;
+    }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -2.55rem; top: 1.6rem;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 12px var(--gold);
+    }
+    .timeline-year { color: var(--gold); font-weight: 800; font-size: 0.95rem; }
+    .timeline-item h3 { margin: 0.2rem 0 0.4rem; font-size: 1.25rem; }
+    .timeline-item p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Squad Controls & Cards */
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.8rem;
+      align-items: center; justify-content: space-between;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); color: var(--text); cursor: pointer;
+      font-weight: 600; font-size: 0.88rem; transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(90deg, var(--blau), var(--grana));
+      border-color: transparent;
+    }
+    select.sort-select {
+      padding: 0.55rem 1rem; border-radius: 10px;
+      background: #10162a; color: var(--text); border: 1px solid var(--border);
+      font-weight: 600; cursor: pointer;
+    }
+    .squad-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem;
+    }
+    .player-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.4rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .player-card:hover { transform: translateY(-5px); border-color: rgba(237, 187, 0, 0.6); }
+    .shirt-num {
+      position: absolute; right: 1rem; top: 0.6rem;
+      font-size: 2.6rem; font-weight: 900; color: rgba(255,255,255,0.06);
+    }
+    .pos-tag {
+      display: inline-block; font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      padding: 0.22rem 0.6rem; border-radius: 6px; margin-bottom: 0.6rem;
+    }
+    .pos-GK { background: rgba(237, 187, 0, 0.18); color: var(--gold); }
+    .pos-DEF { background: rgba(0, 120, 255, 0.2); color: #6eb5ff; }
+    .pos-MID { background: rgba(165, 0, 68, 0.28); color: #ff77aa; }
+    .pos-FWD { background: rgba(0, 200, 140, 0.2); color: #5ef2be; }
+    .player-name { font-size: 1.2rem; font-weight: 800; }
+    .player-meta { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0 0.9rem; }
+    .player-value {
+      font-size: 1.15rem; font-weight: 800; color: var(--gold);
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--border); padding-top: 0.75rem;
+    }
+
+    /* Stadium Section */
+    .stadium-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 2.4rem;
+    }
+    .stadium-info h3 { font-size: 1.8rem; margin-bottom: 0.6rem; color: var(--gold); }
+    .stadium-info p { color: var(--muted); margin-bottom: 1rem; }
+    .stadium-facts { list-style: none; display: grid; gap: 0.65rem; }
+    .stadium-facts li {
+      padding: 0.65rem 1rem; background: rgba(255,255,255,0.03);
+      border-radius: 10px; border-left: 3px solid var(--blau); font-size: 0.94rem;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0; transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center; padding: 2.5rem 6%; color: var(--muted);
+      border-top: 1px solid var(--border); font-size: 0.9rem;
+    }
+
+    @media (max-width: 680px) {
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="progressBar"></div>
+
+  <nav>
+    <div class="logo">FC BARCELONA</div>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#squad">Squad & Values</a></li>
+      <li><a href="#stadium">Camp Nou</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <span class="hero-badge">Est. 1899 · Barcelona, Catalonia, Spain</span>
+    <h1>Més que un Club</h1>
+    <p>Explore the rich history of FC Barcelona, the 2026/27 first-team squad, player market values, and the iconic Spotify Camp Nou.</p>
+    <a href="#squad" class="btn">Explore Squad & Values</a>
+  </header>
+
+  <section id="overview" class="reveal">
+    <h2 class="section-title">Club at a Glance</h2>
+    <p class="section-sub">Key figures for the 2026/27 season and club valuation.</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" data-target="27">0</div>
+        <div class="stat-label">First-Team Squad Players (2026/27)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">€1.28B</div>
+        <div class="stat-label">Estimated Squad Market Value</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24.7</div>
+        <div class="stat-label">Average Squad Age (Years)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$7.5B</div>
+        <div class="stat-label">Club Valuation (Forbes, May 2026)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="reveal">
+    <h2 class="section-title">Historic Timeline</h2>
+    <p class="section-sub">From Joan Gamper's founding vision to the modern Spotify Camp Nou era.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1922 – 1957</div>
+        <h3>Camp de Les Corts Era</h3>
+        <p>Built under club president Joan Gamper, Camp de Les Corts opened on May 20, 1922, with an initial capacity of 20,000 before being replaced by Camp Nou in 1957.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1954 – 1957</div>
+        <h3>Building Camp Nou</h3>
+        <p>Driven by president Francesc Miró-Sans and the arrival of Ladislau Kubala, construction began in 1954 and the stadium opened on September 24, 1957.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1982</div>
+        <h3>FIFA World Cup Host</h3>
+        <p>Camp Nou served as one of the premier venues of the 1982 FIFA World Cup, hosting the opening match (Argentina vs. Belgium) and a semi-final.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2022 – 2025</div>
+        <h3>Spotify Camp Nou & Renovation</h3>
+        <p>In July 2022, the stadium was renamed Spotify Camp Nou. Following major renovations starting in 2023, it reopened for competitive matches in November 2025 at reduced capacity.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2026 – 2029</div>
+        <h3>The Road to 105,000</h3>
+        <p>On September 15, 2026, Camp Nou was selected to host the 2029 UEFA Champions League final. Full renovation to 105,000 capacity is targeted ahead of the 2028/29 season.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="squad" class="reveal">
+    <h2 class="section-title">2026/27 Squad & Market Values</h2>
+    <p class="section-sub">Filter by position or sort by estimated market value. Note: Figures are indicative 2026/27 estimates across Transfermarkt / PlaymakerStats / FootballTransfers snapshots.</p>
+
+    <div class="controls">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="ALL">All</button>
+        <button class="filter-btn" data-filter="GK">Goalkeepers</button>
+        <button class="filter-btn" data-filter="DEF">Defenders</button>
+        <button class="filter-btn" data-filter="MID">Midfielders</button>
+        <button class="filter-btn" data-filter="FWD">Forwards</button>
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="value-desc">Sort: Highest Value</option>
+        <option value="value-asc">Sort: Lowest Value</option>
+        <option value="num-asc">Sort: Shirt Number</option>
+      </select>
+    </div>
+
+    <div class="squad-grid" id="squadGrid"></div>
+  </section>
+
+  <section id="stadium" class="reveal">
+    <h2 class="section-title">Home Stadium: Spotify Camp Nou</h2>
+    <p class="section-sub">The beating heart of FC Barcelona in the Les Corts district.</p>
+    <div class="stadium-box">
+      <div class="stadium-info">
+        <h3>Spotify Camp Nou</h3>
+        <p>Opened on September 24, 1957, Camp Nou is the largest stadium in Spain and Europe. Its oval-ring design displays the iconic motto <em>"Més que un club"</em> across the stands.</p>
+        <p>Located 13.7 km (8.5 mi) from Barcelona–El Prat International Airport, it is directly connected via Metro Line L9 to Collblanc.</p>
+      </div>
+      <ul class="stadium-facts">
+        <li><strong>Location:</strong> Les Corts, Barcelona, Catalonia, Spain</li>
+        <li><strong>Field Size:</strong> 105 m × 68 m (115 yd × 74 yd)</li>
+        <li><strong>Reopened:</strong> November 2025 (reduced capacity)</li>
+        <li><strong>Planned Capacity:</strong> 105,000 (by 2028–29 season)</li>
+        <li><strong>Nearest Transit:</strong> Collblanc, Palau Reial, Les Corts, Av. de Xile</li>
+        <li><strong>Naming Rights:</strong> Spotify (extended through 2034)</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>FC Barcelona Fan Showcase · 2026/27 Season Data Snapshot · Built for GitHub Pages</p>
+  </footer>
+
+  <script>
+    const players = [
+      { num: 10, name: "Lamine Yamal", pos: "FWD", role: "Right Winger", age: 19, value: 209.4, label: "€209.4M" },
+      { num: 8,  name: "Pedri González", pos: "MID", role: "Central Midfielder", age: 24, value: 150.0, label: "€150.0M" },
+      { num: 7,  name: "Fermín López", pos: "MID", role: "Attacking Midfielder", age: 23, value: 100.0, label: "€100.0M" },
+      { num: 11, name: "Raphinha", pos: "FWD", role: "Left Winger", age: 29, value: 90.0, label: "€90.0M" },
+      { num: 17, name: "Anthony Gordon", pos: "FWD", role: "Winger", age: 25, value: 72.8, label: "€72.8M" },
+      { num: 20, name: "Dani Olmo", pos: "MID", role: "Attacking Midfielder", age: 28, value: 60.0, label: "€60.0M" },
+      { num: 23, name: "Jules Koundé", pos: "DEF", role: "Right-Back", age: 28, value: 55.0, label: "€55.0M" },
+      { num: 16, name: "Rodri", pos: "MID", role: "Defensive Midfielder", age: 30, value: 53.2, label: "€53.2M" },
+      { num: 24, name: "Eric García", pos: "DEF", role: "Centre-Back", age: 25, value: 46.6, label: "€46.6M" },
+      { num: 14, name: "Karim Adeyemi", pos: "FWD", role: "Right Winger", age: 24, value: 40.0, label: "€40.0M" },
+      { num: 18, name: "Gerard Martín", pos: "DEF", role: "Centre-Back / LB", age: 24, value: 35.0, label: "€35.0M" },
+      { num: 21, name: "Frenkie de Jong", pos: "MID", role: "Central Midfielder", age: 29, value: 35.0, label: "€35.0M" },
+      { num: 22, name: "Marc Bernal", pos: "MID", role: "Defensive Midfielder", age: 19, value: 30.0, label: "€30.0M" },
+      { num: 6,  name: "Gavi", pos: "MID", role: "Central Midfielder", age: 22, value: 30.0, label: "€30.0M" },
+      { num: 19, name: "Roony Bardghji", pos: "FWD", role: "Right Winger", age: 20, value: 15.0, label: "€15.0M" },
+      { num: 25, name: "Dominik Livaković", pos: "GK", role: "Goalkeeper", age: 31, value: 10.0, label: "€10.0M" },
+      { num: 2,  name: "João Cancelo", pos: "DEF", role: "Right-Back", age: 32, value: 8.0, label: "€8.0M" },
+      { num: 15, name: "Andreas Christensen", pos: "DEF", role: "Centre-Back", age: 30, value: 8.0, label: "€8.0M" },
+      { num: 12, name: "Xavi Espart", pos: "DEF", role: "Right-Back", age: 19, value: 5.0, label: "€5.0M" },
+      { num: 4,  name: "Brian Fariñas", pos: "MID", role: "Central Midfielder", age: 20, value: 2.5, label: "€2.5M" },
+      { num: 13, name: "Wojciech Szczęsny", pos: "GK", role: "Goalkeeper", age: 36, value: 0.8, label: "€0.8M" },
+      { num: 27, name: "Jesse Bisiwu", pos: "FWD", role: "Left Winger", age: 18, value: 0.8, label: "€0.8M" },
+      { num: 1,  name: "Joan García", pos: "GK", role: "Goalkeeper", age: 25, value: 0, label: "TBD" },
+      { num: 3,  name: "Alejandro Balde", pos: "DEF", role: "Left-Back", age: 23, value: 0, label: "TBD" },
+      { num: 5,  name: "Pau Cubarsí", pos: "DEF", role: "Centre-Back", age: 19, value: 0, label: "TBD" },
+      { num: 9,  name: "Gabriel Jesus", pos: "FWD", role: "Centre-Forward", age: 29, value: 0, label: "TBD" },
+      { num: 29, name: "Hamza Abdelkarim", pos: "FWD", role: "Centre-Forward", age: 18, value: 0, label: "TBD" }
+    ];
+
+    let currentFilter = "ALL";
+    let currentSort = "value-desc";
+    const squadGrid = document.getElementById("squadGrid");
+
+    function renderSquad() {
+      let list = currentFilter === "ALL" ? [...players] : players.filter(p => p.pos === currentFilter);
+      if (currentSort === "value-desc") list.sort((a, b) => b.value - a.value);
+      if (currentSort === "value-asc") list.sort((a, b) => a.value - b.value);
+      if (currentSort === "num-asc") list.sort((a, b) => a.num - b.num);
+
+      squadGrid.innerHTML = list.map(p => `
+        <article class="player-card">
+          <div class="shirt-num">#${p.num}</div>
+          <span class="pos-tag pos-${p.pos}">${p.pos}</span>
+          <div class="player-name">${p.name}</div>
+          <div class="player-meta">${p.role} · Age ${p.age}</div>
+          <div class="player-value">
+            <span>Market Value</span>
+            <span>${p.label}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderSquad();
+      });
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      currentSort = e.target.value;
+      renderSquad();
+    });
+
+    renderSquad();
+
+    // Scroll Progress Bar
+    window.addEventListener("scroll", () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    });
+
+    // Scroll Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          entry.target.querySelectorAll("[data-target]").forEach(counter => {
+            const target = +counter.dataset.target;
+            let count = 0;
+            const step = () => {
+              count += Math.ceil(target / 20);
+              if (count >= target) counter.textContent = target;
+              else { counter.textContent = count; requestAnimationFrame(step); }
+            };
+            step();
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
