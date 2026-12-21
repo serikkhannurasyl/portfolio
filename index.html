@@ -281,7 +281,7 @@
     .carousel-slide {
       min-width: 100%;
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.2fr 1fr;
       gap: 28px;
       align-items: center;
       padding: 10px;
@@ -292,11 +292,17 @@
       aspect-ratio: 16 / 10;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: #081010;
     }
 
-    .slide-visual svg { width: 100%; height: 100%; display: block; }
+    .slide-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
 
     .slide-info h3 {
       font-family: 'Syne', sans-serif;
@@ -344,6 +350,50 @@
     .arrow-btn:hover {
       background: var(--emerald-bright);
       color: #050a0a;
+    }
+
+    /* Photo Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-bright);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover img { transform: scale(1.06); }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 14px 16px;
+      background: linear-gradient(transparent, rgba(5, 10, 10, 0.92));
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     /* Filter Tabs */
@@ -483,11 +533,11 @@
       letter-spacing: 0.08em;
     }
 
-    /* Modal */
+    /* Modals & Lightbox */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.86);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -508,6 +558,27 @@
       position: relative;
     }
 
+    .lightbox-box {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
     .modal-close {
       position: absolute;
       top: 16px;
@@ -515,7 +586,7 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 1.6rem;
+      font-size: 1.8rem;
       cursor: pointer;
     }
 
@@ -561,7 +632,7 @@
       10th-grade STEM student, Vice President of Kokshe Bil, former Kairat FC player with 1st-place finishes in every football tournament I’ve entered, and 1st-place KOBO winner in 8th grade.
     </p>
     <div class="hero-actions">
-      <a href="#carousel" class="btn btn-primary">Works Carousel →</a>
+      <a href="#carousel" class="btn btn-primary">View My Photos →</a>
       <a href="#archive" class="btn btn-outline">Filter My Profile</a>
     </div>
 
@@ -579,17 +650,17 @@
         <div class="stat-label">Kokshe Bil Leadership</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">3+</div>
-        <div class="stat-label">Published Web Projects</div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Featured Football Memories</div>
       </div>
     </div>
   </section>
 
   <section id="carousel">
-    <span class="eyebrow">01 / Visual Showcase</span>
-    <h2>Animated Carousel of My Works & Story</h2>
+    <span class="eyebrow">01 / Real Photos & Memories</span>
+    <h2>Animated Photo Carousel</h2>
     <p class="section-lead">
-      Use the arrows or dots to browse my football background, KOBO & Physics milestones, published web apps, and 10th-grade coursework.
+      Browse through my football journey with Kairat FC, stadium nights, trophies, and teammates. Click any photo in the grid below to view it full-size.
     </p>
 
     <div class="carousel-wrapper" id="carouselBox">
@@ -597,94 +668,73 @@
 
         <div class="carousel-slide">
           <div class="slide-visual">
-            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-              <rect width="640" height="400" fill="#071d14"/>
-              <rect x="38" y="38" width="564" height="324" rx="16" fill="#0c3222" stroke="#fbbf24" stroke-width="3"/>
-              <circle cx="320" cy="180" r="78" fill="none" stroke="#34d399" stroke-width="3"/>
-              <text x="320" y="172" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="34" font-weight="bold">1st PLACE</text>
-              <text x="320" y="210" text-anchor="middle" fill="#ecfdf5" font-family="sans-serif" font-size="16">KAIRAT FC · TOURNAMENT CHAMPION</text>
-              <text x="320" y="330" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="15" font-weight="bold">NURASYLSERIKKHAN · FOOTBALL</text>
-            </svg>
+            <img src="photo1.jpg" alt="Kairat FC Stadium Night" />
           </div>
           <div class="slide-info">
-            <span class="eyebrow">Football Journey</span>
-            <h3>Kairat FC & 1st-Place Finishes</h3>
-            <p>Played in Kairat FC and placed 1st in every football tournament—alongside following FC Barcelona, QJ League, and international fixtures.</p>
-            <div class="badge-row">
-              <span class="badge">Kairat FC</span>
-              <span class="badge">1st Place Streak</span>
-              <span class="badge">FC Barcelona</span>
-            </div>
+            <span class="eyebrow">Stadium Atmosphere</span>
+            <h3>Matchday Under the Floodlights</h3>
+            <p>Full stadium energy at night—unforgettable football atmosphere celebrating on the pitch in front of packed stands.</p>
+            <div class="badge-row"><span class="badge">Stadium Night</span><span class="badge">Kairat FC</span></div>
           </div>
         </div>
 
         <div class="carousel-slide">
           <div class="slide-visual">
-            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-              <rect width="640" height="400" fill="#09131c"/>
-              <rect x="50" y="52" width="540" height="296" rx="18" fill="#0e2230" stroke="#34d399" stroke-width="2.5"/>
-              <text x="320" y="135" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="20" font-weight="bold">STEM & PHYSICS</text>
-              <text x="320" y="198" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="40" font-weight="bold">KOBO #1</text>
-              <text x="320" y="242" text-anchor="middle" fill="#ecfdf5" font-family="sans-serif" font-size="16">8th Grade Gold · VP of Kokshe Bil</text>
-              <text x="320" y="310" text-anchor="middle" fill="#9fb3c8" font-family="sans-serif" font-size="13">STEM Olympiad 2026 · A-Level Science Qualifier</text>
-            </svg>
+            <img src="photo2.jpg" alt="Trophy and Medals Ceremony" />
           </div>
           <div class="slide-info">
-            <span class="eyebrow">Leadership & STEM</span>
-            <h3>Kokshe Bil VP & KOBO 1st Place</h3>
-            <p>Serving as Vice President of Kokshe Bil while focusing on STEM and Physics—highlighted by 1st place in KOBO in 8th grade.</p>
-            <div class="badge-row">
-              <span class="badge">Kokshe Bil VP</span>
-              <span class="badge">Physics</span>
-              <span class="badge">KOBO 1st</span>
-            </div>
+            <span class="eyebrow">Championship Hardware</span>
+            <h3>Trophy & Medals</h3>
+            <p>Standing with teammates holding our tournament cup and medals after a strong run.</p>
+            <div class="badge-row"><span class="badge">Trophy</span><span class="badge">Medals</span></div>
           </div>
         </div>
 
         <div class="carousel-slide">
           <div class="slide-visual">
-            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-              <rect width="640" height="400" fill="#081416"/>
-              <rect x="70" y="75" width="220" height="110" rx="14" fill="#0f2c2b" stroke="#34d399" stroke-width="2"/>
-              <text x="180" y="136" text-anchor="middle" fill="#ecfdf5" font-family="sans-serif" font-size="16" font-weight="bold">Football-Trainer</text>
-              <rect x="350" y="75" width="220" height="110" rx="14" fill="#251d0b" stroke="#fbbf24" stroke-width="2"/>
-              <text x="460" y="136" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="16" font-weight="bold">Mind-Map-Teen</text>
-              <rect x="190" y="220" width="260" height="110" rx="14" fill="#0b2336" stroke="#14b8a6" stroke-width="2"/>
-              <text x="320" y="281" text-anchor="middle" fill="#ecfdf5" font-family="sans-serif" font-size="16" font-weight="bold">GitHub Pages Archive</text>
-            </svg>
+            <img src="photo3.jpg" alt="Team Stage Celebration" />
           </div>
           <div class="slide-info">
-            <span class="eyebrow">Published Web Apps</span>
-            <h3>Replit & GitHub Pages Builds</h3>
-            <p>Created and published <strong>Football-Trainer</strong> and <strong>Mind-Map-Teen</strong> on Replit, plus static showcase sites hosted on GitHub Pages.</p>
-            <div class="badge-row">
-              <span class="badge">Replit</span>
-              <span class="badge">GitHub Pages</span>
-              <span class="badge">HTML/CSS/JS</span>
-            </div>
+            <span class="eyebrow">MFL Awards Stage</span>
+            <h3>Team Celebration on Stage</h3>
+            <p>Hands in the air with the full squad, diplomas, medals, and the trophy during the awards ceremony.</p>
+            <div class="badge-row"><span class="badge">Team Victory</span><span class="badge">MFL</span></div>
           </div>
         </div>
 
         <div class="carousel-slide">
           <div class="slide-visual">
-            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-              <rect width="640" height="400" fill="#101614"/>
-              <rect x="60" y="64" width="520" height="272" rx="18" fill="#15241e" stroke="#fbbf24" stroke-width="2"/>
-              <text x="320" y="126" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="18" font-weight="bold">10TH-GRADE RESEARCH & SLIDES</text>
-              <text x="320" y="182" text-anchor="middle" fill="#ecfdf5" font-family="sans-serif" font-size="15">§23. Қылмыстық құқық · НҚА Hierarchy</text>
-              <text x="320" y="226" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="15">Модельдеу & Оңтайландыру</text>
-              <text x="320" y="270" text-anchor="middle" fill="#9fb3c8" font-family="sans-serif" font-size="14">Literature ТЖБ: Медеу Сәрсеке — Қаныш Сәтпаев</text>
-            </svg>
+            <img src="photo4.jpg" alt="Outdoor Team Trophy Photo" />
           </div>
           <div class="slide-info">
-            <span class="eyebrow">Academics</span>
-            <h3>Presentations & Study System</h3>
-            <p>Prepared presentations on criminal law, legal hierarchy, modeling, and Literature ТЖБ on Qanysh Satpayev.</p>
-            <div class="badge-row">
-              <span class="badge">Құқық негіздері</span>
-              <span class="badge">Physics</span>
-              <span class="badge">БЖБ / СОР / ТЖБ</span>
-            </div>
+            <span class="eyebrow">Autumn Tournament</span>
+            <h3>Raising the Cup Outdoors</h3>
+            <p>Coaches and teammates together on the track with our gold medals, diploma, and tournament trophy.</p>
+            <div class="badge-row"><span class="badge">Coaches & Squad</span><span class="badge">Champions</span></div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-visual">
+            <img src="photo5.jpg" alt="Holding Trophy and Diploma" />
+          </div>
+          <div class="slide-info">
+            <span class="eyebrow">On the Pitch</span>
+            <h3>Trophy, Medal & Diploma</h3>
+            <p>Wearing #10 and holding the tournament cup, medal, and diploma right after the final match.</p>
+            <div class="badge-row"><span class="badge">Number 10</span><span class="badge">Tournament</span></div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-visual">
+            <img src="photo6.jpg" alt="Yellow and Black Kit at Training Ground" />
+          </div>
+          <div class="slide-info">
+            <span class="eyebrow">Kairat FC Kit</span>
+            <h3>Training Ground Memories</h3>
+            <p>In yellow-and-black stripes by the green pitch after a sunny day of football training and matches.</p>
+            <div class="badge-row"><span class="badge">Yellow & Black</span><span class="badge">Training Ground</span></div>
           </div>
         </div>
 
@@ -696,6 +746,34 @@
           <button class="arrow-btn" id="prevBtn" aria-label="Previous slide">←</button>
           <button class="arrow-btn" id="nextBtn" aria-label="Next slide">→</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Click-to-zoom Photo Grid -->
+    <div class="photo-grid">
+      <div class="photo-card" data-src="photo1.jpg" data-caption="Matchday Under the Floodlights — Stadium Night">
+        <img src="photo1.jpg" alt="Stadium Night" />
+        <div class="photo-caption">Stadium Night</div>
+      </div>
+      <div class="photo-card" data-src="photo2.jpg" data-caption="Holding the Trophy & Medals with Teammates">
+        <img src="photo2.jpg" alt="Trophy and Medals" />
+        <div class="photo-caption">Trophy & Medals</div>
+      </div>
+      <div class="photo-card" data-src="photo3.jpg" data-caption="MFL Awards Stage — Full Squad Celebration">
+        <img src="photo3.jpg" alt="Stage Celebration" />
+        <div class="photo-caption">MFL Awards Stage</div>
+      </div>
+      <div class="photo-card" data-src="photo4.jpg" data-caption="Autumn Tournament — Team, Coaches & Cup">
+        <img src="photo4.jpg" alt="Autumn Tournament" />
+        <div class="photo-caption">Autumn Tournament</div>
+      </div>
+      <div class="photo-card" data-src="photo5.jpg" data-caption="Wearing #10 — Trophy, Medal & Diploma">
+        <img src="photo5.jpg" alt="Number 10 Trophy" />
+        <div class="photo-caption">#10 Trophy & Diploma</div>
+      </div>
+      <div class="photo-card" data-src="photo6.jpg" data-caption="Yellow & Black Kit at the Training Ground">
+        <img src="photo6.jpg" alt="Training Ground" />
+        <div class="photo-caption">Training Ground</div>
       </div>
     </div>
   </section>
@@ -797,12 +875,22 @@
     <p><strong>Nurasyl Serikkhan</strong> · Vice President of Kokshe Bil · Hosted on GitHub Pages</p>
   </footer>
 
+  <!-- Card Detail Modal -->
   <div class="modal-backdrop" id="modal">
     <div class="modal-box">
       <button class="modal-close" id="modalClose">×</button>
       <span class="eyebrow">Profile Note</span>
       <h3 id="modalTitle" style="font-family:'Syne',sans-serif; font-size:1.5rem; margin-bottom:12px;"></h3>
       <p id="modalBody" style="color:var(--muted);"></p>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox">
+    <div class="lightbox-box">
+      <button class="modal-close" id="lightboxClose" style="top:-36px; right:0; color:#fff;">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
   </div>
 
@@ -840,6 +928,27 @@
     document.getElementById('prevBtn').addEventListener('click', () => goTo(index - 1));
     document.getElementById('nextBtn').addEventListener('click', () => goTo(index + 1));
 
+    // Auto-play carousel (pauses on hover)
+    const carouselBox = document.getElementById('carouselBox');
+    let autoPlay = setInterval(() => goTo(index + 1), 4500);
+    carouselBox.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    carouselBox.addEventListener('mouseleave', () => { autoPlay = setInterval(() => goTo(index + 1), 4500); });
+
+    // Lightbox for Photo Grid
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('.photo-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.dataset.src;
+        lightboxCaption.textContent = card.dataset.caption;
+        lightbox.classList.add('open');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+    // Filter Tabs
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('#archiveGrid .card');
     filterBtns.forEach((btn) => {
@@ -853,6 +962,7 @@
       });
     });
 
+    // Card Detail Modal
     const modal = document.getElementById('modal');
     const modalTitle = document.getElementById('modalTitle');
     const modalBody = document.getElementById('modalBody');
@@ -866,6 +976,7 @@
     document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
+    // Accordion
     document.querySelectorAll('.acc-header').forEach((header) => {
       header.addEventListener('click', () => {
         const item = header.parentElement;
@@ -875,6 +986,7 @@
       });
     });
 
+    // Nav Highlight
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('#topNav a');
     navLinks.forEach((a) => {
