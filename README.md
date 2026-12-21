@@ -1,21 +1,19 @@
-# FC Barcelona — Interactive Club Showcase
+# About Me — Personal Portfolio Website
 
-A responsive, animated single-page website showcasing **FC Barcelona's** history, **2026/27 first-team squad**, estimated player market values, and **Spotify Camp Nou**.
+A custom, dark-mode animated portfolio website built with pure HTML, CSS, and JavaScript. Designed for smooth scrolling and easy hosting on GitHub Pages.
 
 ## Features
-- **Custom Blaugrana UI**: Dark glassmorphism design inspired by FC Barcelona's colors.
-- **Animated Scrolling**: Scroll progress bar, reveal-on-scroll sections, and animated stat counters.
-- **Interactive Squad Explorer**: Filter all 27 listed players by position (`GK`, `DEF`, `MID`, `FWD`) and sort by market value or shirt number.
-- **Stadium & History Timeline**: From Camp de Les Corts (1922) to Spotify Camp Nou's 2029 Champions League final selection.
-- **Zero Dependencies**: Pure HTML, CSS, and JavaScript — ready for GitHub Pages.
+- **Custom Visual UI:** Ambient animated background glows, glassmorphic cards, and a floating navigation bar.
+- **Scroll Animations:** Smooth scroll-reveal animations using the `IntersectionObserver` API and a live top scroll progress bar.
+- **Responsive Design:** Adapts cleanly to desktop, tablet, and mobile screens.
+- **Zero Dependencies:** No frameworks or build steps required—just open `index.html`.
 
-## Live Preview
-Once deployed on GitHub Pages, your site will be available at:
-`https://<your-username>.github.io/<repository-name>/`
+## Sections
+1. **Hero** — Introduction and quick navigation.
+2. **About** — 10th-grade academic focus, web development, and global mindset.
+3. **Projects** — Showcases *FC Barcelona Showcase*, *Football-Trainer*, and *Mind-Map-Teen*.
+4. **Achievements** — Timeline of STEM/Science Olympiads and global programs.
+5. **Interests** — Football, gaming, and AI/digital tools.
 
-## Data Notes
-- Player roster and estimated market values reflect indicative 2026/27 snapshots across public sources (Transfermarkt, PlaymakerStats, FootballTransfers). Values fluctuate over time.
-- Stadium details reflect Spotify Camp Nou's November 2025 reopening and planned 105,000 capacity ahead of the 2028–29 season.
-
-## License
-MIT License — free to customize and use for personal or educational projects.
+## Live Hosting
+Hosted using **GitHub Pages** directly from the `main` branch.
